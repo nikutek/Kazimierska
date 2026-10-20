@@ -208,6 +208,12 @@ export default function AboutPage() {
                 isArtFair
                 />
                 <ExhibitionItem
+                  title="Art Expo London"
+                  location="Regent's University, London, United Kingdom"
+                  description='Participation in the international art fair, presentation of the sculptural series "King of Modernity"'
+                  isArtFair
+                />
+                <ExhibitionItem
                   title="PROM Scholarship – International Artistic Mobility"
                   location="National Agency for Academic Exchange (NAWA), Poland"
                   description="Scholarship support for participation in ART EXPO NEW YORK 2026, awarded by the University of Siedlce committee, in the context of international artistic mobility and research on contemporary sculpture."
@@ -215,6 +221,12 @@ export default function AboutPage() {
                 <ExhibitionItem title="Painted"
                 location="Terminal Kultury Gocław, Warsaw"
                 description="group exhibition of members of the Mazovian District of the Związek Artystów Plastyków"
+                />
+                <ExhibitionItem
+                  title="Pulse"
+                  location="Artly Mix, Sao Paulo, Brazil"
+                  description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture. Lombardy, Italy"'
+                  isGroup
                 />
                 <ExhibitionItem
                   title="Vivid"
