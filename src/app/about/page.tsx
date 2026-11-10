@@ -234,6 +234,12 @@ export default function AboutPage() {
                   description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture. On a Journey"'
                   isGroup
                 />
+                <ExhibitionItem
+                  title="Sensorial"
+                  location="Artly Mix, Sao Paulo, Brazil"
+                  description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture, New York"'
+                  isGroup
+                />
               </YearGroup>
 
               {/* 2025 */}
