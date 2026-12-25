@@ -118,7 +118,7 @@ export default function AboutPage() {
                 <ExhibitionItem
                   title="Timeless"
                   location="Artly Mix, Sao Paulo, Brazil"
-                  description="Group exhibition"
+                  description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture, London"'
                   isGroup
                 />
               </YearGroup>
@@ -491,6 +491,18 @@ export default function AboutPage() {
                     Artistic Scholarship of the Mayor of Siedlce &ldquo;Our Friendly City&rdquo;
                   </span>
                   <span className="text-sm text-gray-500">2019</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Grants */}
+            <div className="mt-16 pt-12 border-t border-gray-200">
+              <h3 className="font-serif text-2xl mb-8">Grants</h3>
+              <div className="space-y-4">
+                <div className="flex justify-between items-baseline">
+                  <span className="text-gray-700">
+                    Rector&rsquo;s Scholarship, University of Siedlce, Poland
+                  </span>
                 </div>
               </div>
             </div>
