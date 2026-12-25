@@ -30,7 +30,7 @@ export default function AboutPage() {
         <div className="max-w-4xl mx-auto space-y-32">
           {/* BIO SECTION */}
           <section id="bio" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-8">About</h2>
+            <SectionHeading>About</SectionHeading>
 
             <div className="prose prose-lg max-w-none space-y-6 text-gray-700 leading-relaxed">
 
@@ -73,7 +73,7 @@ export default function AboutPage() {
 
           {/* EXHIBITIONS SECTION */}
           <section id="exhibitions" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-12">Exhibitions</h2>
+            <SectionHeading>Exhibitions</SectionHeading>
 
             <div className="space-y-16">
               <YearGroup year="2026">
@@ -424,7 +424,7 @@ export default function AboutPage() {
 
           {/* GRANTS SECTION */}
           <section id="grants" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-12">Grants</h2>
+            <SectionHeading>Grants</SectionHeading>
 
             <div className="space-y-16">
               <YearGroup year="2026">
@@ -458,7 +458,7 @@ export default function AboutPage() {
 
           {/* PROJECTS SECTION */}
           <section id="projects" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-12">Projects</h2>
+            <SectionHeading>Projects</SectionHeading>
 
             <div className="space-y-12">
               <ProjectItem
@@ -509,7 +509,7 @@ export default function AboutPage() {
 
           {/* PUBLICATIONS SECTION */}
           <section id="publications" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-12">Publications</h2>
+            <SectionHeading>Publications</SectionHeading>
 
             <div className="space-y-8">
               <PublicationItem
@@ -559,7 +559,7 @@ export default function AboutPage() {
 
           {/* RESEARCH SECTION */}
           <section id="research" className="scroll-mt-32">
-            <h2 className="font-serif text-4xl mb-12">Research</h2>
+            <SectionHeading>Research</SectionHeading>
 
             <div className="space-y-16">
               <ResearchItem
@@ -583,6 +583,15 @@ export default function AboutPage() {
 
 // Helper Components
 
+// The only large serif text on the page, so sections stand apart from entries
+function SectionHeading({ children }: { children: React.ReactNode }) {
+  return (
+    <h2 className="font-serif text-5xl md:text-6xl leading-none border-t-2 border-black pt-6 mb-14">
+      {children}
+    </h2>
+  );
+}
+
 function YearGroup({
   year,
   children,
@@ -592,7 +601,7 @@ function YearGroup({
 }) {
   return (
     <div>
-      <h3 className="text-2xl font-serif mb-6 text-gray-900">{year}</h3>
+      <h3 className="text-sm font-medium tracking-widest text-gray-500 mb-6">{year}</h3>
       <div className="space-y-6 pl-6 border-l-2 border-gray-200">
         {children}
       </div>
@@ -659,7 +668,7 @@ function ProjectItem({
       <p className="text-sm font-medium text-gray-500 mb-2">{year}</p>
       <div className="flex items-start justify-between gap-4">
         <div className="flex-1">
-          <h4 className="font-serif text-2xl mb-3">{title}</h4>
+          <h4 className="font-medium text-lg mb-2">{title}</h4>
           <p className="text-gray-700 leading-relaxed">{description}</p>
         </div>
         {link && (
@@ -732,7 +741,7 @@ function ResearchItem({
   return (
     <div className="border-l-2 border-gray-200 pl-6">
       <p className="text-sm font-medium text-gray-500 mb-3">{year}</p>
-      <h4 className="font-serif text-2xl mb-4 leading-tight">{title}</h4>
+      <h4 className="font-medium text-lg mb-3">{title}</h4>
       <p className="text-gray-700 leading-relaxed">{description}</p>
       <p className="text-sm text-gray-500 italic mt-4">Piotr Goławski {year}</p>
     </div>
