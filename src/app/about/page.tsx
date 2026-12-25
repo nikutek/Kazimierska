@@ -115,6 +115,12 @@ export default function AboutPage() {
                   description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture, New York"'
                   isGroup
                 />
+                <ExhibitionItem
+                  title="Timeless"
+                  location="Artly Mix, Sao Paulo, Brazil"
+                  description="Group exhibition"
+                  isGroup
+                />
               </YearGroup>
 
               {/* 2025 */}
