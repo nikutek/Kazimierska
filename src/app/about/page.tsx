@@ -586,7 +586,7 @@ export default function AboutPage() {
 // The only large serif text on the page, so sections stand apart from entries
 function SectionHeading({ children }: { children: React.ReactNode }) {
   return (
-    <h2 className="font-serif text-5xl md:text-6xl leading-none border-t-2 border-black pt-6 mb-14">
+    <h2 className="font-serif text-4xl md:text-5xl leading-none border-t-2 border-black pt-6 mb-12">
       {children}
     </h2>
   );
