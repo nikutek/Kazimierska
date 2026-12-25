@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { revalidatePublicPages } from "@/lib/revalidate";
 import { Artwork } from "../../../../../types/database";
 
 export async function POST(req: NextRequest) {
@@ -53,5 +54,6 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ success: true, artwork: data });
 }

@@ -1,4 +1,12 @@
 import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Kazimierska Oasis of Art – Studio near Kazimierz Dolny",
+  description:
+    "The Kazimierska Oasis of Art is Piotr Goławski's sculpture studio in Bochotnica, near Kazimierz Dolny, Poland – home to artist residencies, workshops and Art Five meetings.",
+  path: "/kazimierska-oasis",
+});
 
 export default function KazimierskaOasisPage() {
   return (
@@ -9,7 +17,7 @@ export default function KazimierskaOasisPage() {
         <div className="absolute inset-0">
           <Image
             src="/kazimierz-dolny-z-lotu-ptaka-9.jpg"
-            alt="Kazimierska Oasis of Art"
+            alt="Aerial view of Kazimierz Dolny, Poland"
             fill
             className="object-cover"
             priority

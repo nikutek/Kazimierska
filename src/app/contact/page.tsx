@@ -1,5 +1,13 @@
 import { Mail, Instagram } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Contact",
+  description:
+    "Contact sculptor Piotr Goławski about available artworks, commissions, exhibitions and collaborations. Studio: Kazimierska Oasis of Art, Bochotnica, Poland.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (

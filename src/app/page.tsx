@@ -1,12 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
+import { pageMetadata } from "@/lib/seo";
+
+export const metadata = pageMetadata({
+  title: "Piotr Goławski – Polish Sculptor & Visual Artist",
+  description:
+    "Official website of Piotr Goławski, a Polish sculptor working in raku ceramics, painting and drawing. Browse original sculptures, paintings and exhibitions.",
+  path: "/",
+  absoluteTitle: true,
+});
 
 const HERO_IMAGE_URL =
   "https://alatkoasrrsqddjsabif.supabase.co/storage/v1/object/public/artworks/sculpture/Rzezba-5-scaled.webp";
 
-export default async function Home() {
+export default function Home() {
   return (
     <main className="h-screen w-screen overflow-hidden bg-white">
+      <h1 className="sr-only">Piotr Goławski – Polish sculptor and visual artist</h1>
       <div className="h-full pt-20 px-6 lg:px-8 pb-8 lg:pb-12">
         <div className="h-full max-w-7xl mx-auto flex flex-col lg:flex-row gap-8 lg:gap-12">
 
@@ -15,7 +25,7 @@ export default async function Home() {
             <Link href="/portfolio" className="block h-full">
               <Image
                 src={HERO_IMAGE_URL}
-                alt="Featured sculpture"
+                alt="Dreaming of a Helping Hand – ceramic sculpture by Piotr Goławski"
                 fill
                 className="object-contain object-bottom scale-[170%]"
                 priority

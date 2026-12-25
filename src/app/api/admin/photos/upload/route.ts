@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { revalidatePublicPages } from "@/lib/revalidate";
 import sharp from "sharp";
 
 const VALID_MIME = ["image/jpeg", "image/png", "image/webp", "image/avif"];
@@ -109,6 +110,7 @@ export async function POST(req: NextRequest) {
       .eq("id", chapterId);
   }
 
+  revalidatePublicPages();
   return NextResponse.json({
     success: true,
     uploaded: results.length,

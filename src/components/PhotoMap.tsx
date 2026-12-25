@@ -1,7 +1,4 @@
-"use client";
-
-import { useMemo } from "react";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { geoNaturalEarth1, geoPath } from "d3-geo";
 import { feature, mesh } from "topojson-client";
 import type { GeometryCollection, Topology } from "topojson-specification";
@@ -17,30 +14,22 @@ type ChapterWithCoords = PhotoChapter & {
   longitude: number;
 };
 
-export default function PhotoMap({ chapters }: { chapters: PhotoChapter[] }) {
-  const router = useRouter();
+const topology = countries110m as unknown as Topology;
+const countries = topology.objects.countries as GeometryCollection;
+const geometries = countries.geometries.filter((g) => g.id !== ANTARCTICA_ID);
+const filtered: GeometryCollection = { ...countries, geometries };
 
+const countriesFeature = feature(topology, filtered);
+const projection = geoNaturalEarth1().fitSize([VIEW_WIDTH, VIEW_HEIGHT], countriesFeature);
+const path = geoPath(projection).digits(1);
+const borders = mesh(topology, filtered, (a, b) => a !== b);
+const fillPath = path(countriesFeature) ?? "";
+const borderPath = path(borders) ?? "";
+
+export default function PhotoMap({ chapters }: { chapters: PhotoChapter[] }) {
   const chaptersWithCoords = chapters.filter(
     (c): c is ChapterWithCoords => c.latitude != null && c.longitude != null
   );
-
-  const { fillPath, borderPath, projection } = useMemo(() => {
-    const topology = countries110m as unknown as Topology;
-    const countries = topology.objects.countries as GeometryCollection;
-    const geometries = countries.geometries.filter((g) => g.id !== ANTARCTICA_ID);
-    const filtered: GeometryCollection = { ...countries, geometries };
-
-    const countriesFeature = feature(topology, filtered);
-    const proj = geoNaturalEarth1().fitSize([VIEW_WIDTH, VIEW_HEIGHT], countriesFeature);
-    const path = geoPath(proj);
-    const borders = mesh(topology, filtered, (a, b) => a !== b);
-
-    return {
-      fillPath: path(countriesFeature) ?? "",
-      borderPath: path(borders) ?? "",
-      projection: proj,
-    };
-  }, []);
 
   if (chaptersWithCoords.length === 0) return null;
 
@@ -71,10 +60,11 @@ export default function PhotoMap({ chapters }: { chapters: PhotoChapter[] }) {
           if (!point) return null;
           const [x, y] = point;
           return (
-            <button
+            <Link
               key={chapter.id}
-              onClick={() => router.push(`/photo-projects/${chapter.slug}`)}
+              href={`/photo-projects/${chapter.slug}`}
               title={chapter.title}
+              aria-label={chapter.location || chapter.title}
               className="group absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: `${(x / VIEW_WIDTH) * 100}%`, top: `${(y / VIEW_HEIGHT) * 100}%` }}
             >
@@ -82,7 +72,7 @@ export default function PhotoMap({ chapters }: { chapters: PhotoChapter[] }) {
               <span className="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap bg-black text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
                 {chapter.location || chapter.title}
               </span>
-            </button>
+            </Link>
           );
         })}
       </div>

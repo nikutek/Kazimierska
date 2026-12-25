@@ -20,15 +20,17 @@ npm run optimize-upload  # Optimize images and upload to Supabase storage
 
 - `src/app/` — Next.js App Router pages: home, `/portfolio`, `/portfolio/[id]`, `/about`, `/contact`, `/admin`, `/kazimierska-oasis`
 - `src/components/` — Shared components; `ui/` contains shadcn/ui primitives
-- `src/hooks/` — React Query hooks (`useArtworks.ts`) for fetching artworks
-- `src/lib/` — Supabase client (`supabase.ts`), DB queries (`queries.ts`), utilities
-- `src/providers/` — `QueryProvider.tsx` wraps the app with React Query
+- `src/lib/` — Supabase client (`supabase.ts`), DB queries (`queries.ts`), SEO metadata, JSON-LD and artwork URLs (`seo.ts`), utilities
 - `types/database.ts` — `Artwork` and `ArtworkType` interfaces
 - `scripts/` — One-off CLI scripts for importing and optimizing images
 
 ### Data flow
 
-Artwork metadata lives in Supabase (`artworks` table). Images live in the `artworks` Supabase Storage bucket, organized by type (`sculpture/`, `painting/`, `drawing/`). Queries run through `src/lib/queries.ts` and are consumed via React Query hooks in `src/hooks/useArtworks.ts`.
+Artwork metadata lives in Supabase (`artworks` table). Images live in the `artworks` Supabase Storage bucket, organized by type (`sculpture/`, `painting/`, `drawing/`). Queries run through `src/lib/queries.ts` and are called from server components; those pages are prerendered and refreshed hourly (ISR). Admin API routes must call `revalidatePublicPages()` after a change so it shows up right away.
+
+### SEO
+
+Every public page exports metadata built with `pageMetadata()` from `src/lib/seo.ts`. Never set a canonical in the root layout: every page inherits it. Artwork URLs come from `artworkPath()` (title slug plus the first 8 characters of the id); old UUID links redirect there. Artworks without a real title are `noindex` and left out of `sitemap.ts`.
 
 ### Styling
 

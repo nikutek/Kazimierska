@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { revalidatePublicPages } from "@/lib/revalidate";
 import { Artwork } from "../../../../../../types/database";
 
 export async function PATCH(
@@ -25,7 +26,7 @@ export async function PATCH(
 
   const { data, error } = await supabaseAdmin
     .from("artworks")
-    .update(payload)
+    .update({ ...payload, updated_at: new Date().toISOString() })
     .eq("id", id)
     .select("*")
     .single();
@@ -34,6 +35,7 @@ export async function PATCH(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ success: true, artwork: data });
 }
 
@@ -56,5 +58,6 @@ export async function DELETE(
     return NextResponse.json({ error: error.message }, { status: 500 });
   }
 
+  revalidatePublicPages();
   return NextResponse.json({ success: true });
 }

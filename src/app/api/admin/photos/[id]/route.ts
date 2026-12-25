@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { isAdminAuthenticated } from "@/lib/adminAuth";
 import { supabaseAdmin } from "@/lib/supabaseAdmin";
+import { revalidatePublicPages } from "@/lib/revalidate";
 
 export async function DELETE(
   _req: NextRequest,
@@ -40,5 +41,6 @@ export async function DELETE(
     .eq("id", photo.chapter_id)
     .eq("cover_image_url", photo.image_url);
 
+  revalidatePublicPages();
   return NextResponse.json({ success: true });
 }

@@ -1,19 +1,27 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
-import { usePhotoChapters } from "@/hooks/usePhotoProjects";
+import { getPhotoChapters } from "@/lib/queries";
+import { chapterName, pageMetadata } from "@/lib/seo";
 import { PhotoChapter } from "../../../types/database";
 import PhotoMap from "@/components/PhotoMap";
+
+export const revalidate = 3600;
+
+export const metadata = pageMetadata({
+  title: "Photo Projects – Sculpture on a Journey",
+  description:
+    "Photo projects by Piotr Goławski: “A Thought Written in the Form of a Sculpture” travels from the studio in Poland to cities and landscapes around the world.",
+  path: "/photo-projects",
+});
 
 function formatDate(dateStr: string) {
   const date = new Date(dateStr + "T00:00:00");
   return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 }
 
-export default function PhotoProjectsPage() {
-  const { data: chapters = [], isLoading } = usePhotoChapters();
+export default async function PhotoProjectsPage() {
+  const chapters = await getPhotoChapters();
 
   return (
     <main className="min-h-screen bg-white pt-24 pb-20">
@@ -21,19 +29,15 @@ export default function PhotoProjectsPage() {
         {/* Header */}
         <div className="mb-0 text-center">
           <h1 className="font-serif text-4xl md:text-5xl mb-2">Photo Projects</h1>
-          {!isLoading && (
-            <p className="text-gray-500 tracking-wide">
-              {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}
-            </p>
-          )}
+          <p className="text-gray-500 tracking-wide">
+            {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}
+          </p>
         </div>
 
         {/* Map (supplementary) */}
-        {!isLoading && (
-          <div className="max-w-3xl mx-auto mb-0">
-            <PhotoMap chapters={chapters} />
-          </div>
-        )}
+        <div className="max-w-3xl mx-auto mb-0">
+          <PhotoMap chapters={chapters} />
+        </div>
 
         <p className="font-serif text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto text-center mb-8">
           <span className="italic block mb-2">A Thought Written in the Form of a Sculpture, on a Journey.</span>
@@ -42,23 +46,8 @@ export default function PhotoProjectsPage() {
           with space and the viewer.
         </p>
 
-        {/* Loading skeleton */}
-        {isLoading && (
-          <div className="divide-y divide-gray-200 border-t border-b border-gray-200 max-w-3xl mx-auto">
-            {[1, 2, 3, 4, 5, 6].map((i) => (
-              <div key={i} className="flex items-center gap-6 py-6">
-                <div className="w-24 h-24 md:w-28 md:h-28 flex-shrink-0 bg-gray-200 animate-pulse rounded-sm" />
-                <div className="flex-1 space-y-2">
-                  <div className="h-6 bg-gray-200 animate-pulse rounded w-1/2" />
-                  <div className="h-4 bg-gray-200 animate-pulse rounded w-1/3" />
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-
         {/* Chapter list */}
-        {!isLoading && chapters.length > 0 && (
+        {chapters.length > 0 && (
           <div className="divide-y divide-gray-200 border-t border-b border-gray-200 max-w-3xl mx-auto">
             {chapters.map((chapter) => (
               <ChapterRow key={chapter.id} chapter={chapter} />
@@ -67,7 +56,7 @@ export default function PhotoProjectsPage() {
         )}
 
         {/* Empty state */}
-        {!isLoading && chapters.length === 0 && (
+        {chapters.length === 0 && (
           <div className="text-center py-20">
             <p className="text-gray-400 text-lg">No photo projects yet.</p>
           </div>
@@ -87,7 +76,7 @@ function ChapterRow({ chapter }: { chapter: PhotoChapter }) {
         {chapter.cover_image_url ? (
           <Image
             src={chapter.cover_image_url}
-            alt={chapter.title}
+            alt={chapterName(chapter)}
             fill
             className="object-cover group-hover:scale-105 transition-transform duration-500"
             sizes="112px"

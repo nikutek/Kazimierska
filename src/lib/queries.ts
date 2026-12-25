@@ -1,45 +1,17 @@
 import { supabase } from "./supabase";
-import { Artwork, ArtworkType, PhotoChapter, Photo } from "../../types/database";
+import { Artwork, PhotoChapter, Photo } from "../../types/database";
 
-export async function getFeaturedArtwork(): Promise<Artwork | null> {
+// These throw on failure on purpose: Next.js then keeps serving the last good
+// version of a page instead of caching an empty one.
+
+export async function getArtworks(): Promise<Artwork[]> {
   const { data, error } = await supabase
-    .from("artworks")
-    .select(
-      `
-      *,
-      artwork_images (*)
-    `,
-    )
-    .eq("is_published", true)
-    .order("order_index", { ascending: true })
-    .limit(1)
-    .single();
-
-  if (error) {
-    console.error("Error fetching featured artwork:", error);
-    return null;
-  }
-
-  return data as Artwork;
-}
-
-export async function getArtworks(type?: ArtworkType): Promise<Artwork[]> {
-  let query = supabase
     .from("artworks")
     .select("*")
     .eq("is_published", true)
     .order("order_index", { ascending: true });
 
-  if (type) {
-    query = query.eq("type", type);
-  }
-
-  const { data, error } = await query;
-
-  if (error) {
-    console.error("Error fetching artworks:", error);
-    return [];
-  }
+  if (error) throw new Error(`Error fetching artworks: ${error.message}`);
 
   return data || [];
 }
@@ -51,10 +23,7 @@ export async function getPhotoChapters(): Promise<PhotoChapter[]> {
     .eq("is_published", true)
     .order("shot_date", { ascending: false });
 
-  if (error) {
-    console.error("Error fetching photo chapters:", error);
-    return [];
-  }
+  if (error) throw new Error(`Error fetching photo chapters: ${error.message}`);
 
   return data || [];
 }
@@ -65,9 +34,9 @@ export async function getPhotoChapterBySlug(slug: string): Promise<PhotoChapter 
     .select("*")
     .eq("slug", slug)
     .eq("is_published", true)
-    .single();
+    .maybeSingle();
 
-  if (error) return null;
+  if (error) throw new Error(`Error fetching photo chapter: ${error.message}`);
   return data;
 }
 
@@ -79,25 +48,19 @@ export async function getChapterPhotos(chapterId: string): Promise<Photo[]> {
     .eq("is_published", true)
     .order("created_at", { ascending: true });
 
-  if (error) {
-    console.error("Error fetching photos:", error);
-    return [];
-  }
+  if (error) throw new Error(`Error fetching photos: ${error.message}`);
 
   return data || [];
 }
 
-export async function getArtworkById(id: string): Promise<Artwork | null> {
+export async function getAllPhotos(): Promise<Pick<Photo, "chapter_id" | "image_url">[]> {
   const { data, error } = await supabase
-    .from("artworks")
-    .select("*")
-    .eq("id", id)
-    .single();
+    .from("photos")
+    .select("chapter_id, image_url")
+    .eq("is_published", true)
+    .order("created_at", { ascending: true });
 
-  if (error) {
-    console.error("Error fetching artwork:", error);
-    return null;
-  }
+  if (error) throw new Error(`Error fetching photos: ${error.message}`);
 
-  return data;
+  return data || [];
 }

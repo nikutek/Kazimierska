@@ -1,64 +1,45 @@
-"use client";
-
-import { useArtwork } from "@/hooks/useArtworks";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { getArtworks } from "@/lib/queries";
+import {
+  ARTWORK_TYPE_LABEL,
+  artworkAlt,
+  artworkJsonLd,
+  artworkMetadata,
+  artworkPath,
+  artworkTitle,
+  findArtwork,
+} from "@/lib/seo";
 
-export default function ArtworkPage() {
-  const params = useParams();
-  const id = params.id as string;
+export const revalidate = 3600;
 
-  const { data: artwork, isLoading, error } = useArtwork(id);
+type Props = { params: Promise<{ id: string }> };
 
-  if (isLoading) {
-    return (
-      <main className="min-h-screen bg-white pt-32 pb-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          {/* Back button skeleton */}
-          <div className="h-6 w-32 bg-gray-200 animate-pulse rounded mb-12" />
+export async function generateStaticParams() {
+  const artworks = await getArtworks();
+  return artworks.map((artwork) => ({ id: artworkPath(artwork).split("/").pop()! }));
+}
 
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
-            {/* Image skeleton */}
-            <div className="aspect-[3/4] bg-gray-200 animate-pulse rounded-sm" />
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const artwork = findArtwork(await getArtworks(), (await params).id);
+  return artwork ? artworkMetadata(artwork) : {};
+}
 
-            {/* Text skeleton */}
-            <div className="space-y-6">
-              <div className="h-12 bg-gray-200 animate-pulse rounded w-3/4" />
-              <div className="space-y-2">
-                <div className="h-6 bg-gray-200 animate-pulse rounded w-1/4" />
-                <div className="h-6 bg-gray-200 animate-pulse rounded w-1/3" />
-                <div className="h-6 bg-gray-200 animate-pulse rounded w-1/2" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </main>
-    );
-  }
+export default async function ArtworkPage({ params }: Props) {
+  const { id } = await params;
+  const artwork = findArtwork(await getArtworks(), id);
 
-  if (error || !artwork) {
-    return (
-      <main className="min-h-screen bg-white pt-32 pb-20">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="text-center py-20">
-            <p className="text-gray-400 text-lg mb-8">Artwork not found</p>
-            <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-2 text-sm tracking-wider uppercase opacity-60 hover:opacity-100 transition-opacity"
-            >
-              <ArrowLeft className="w-4 h-4" />
-              Back to portfolio
-            </Link>
-          </div>
-        </div>
-      </main>
-    );
-  }
+  if (!artwork) notFound();
+  // Old UUID links and links from before a rename move to the current address
+  if (artworkPath(artwork) !== `/portfolio/${id}`) permanentRedirect(artworkPath(artwork));
 
   return (
     <main className="min-h-screen bg-white">
+      <JsonLd data={artworkJsonLd(artwork)} />
       <div className="max-w-7xl mx-auto px-6 lg:px-8 pt-32 pb-20">
         {/* Back button */}
         <Link
@@ -77,7 +58,7 @@ export default function ArtworkPage() {
               <div className="relative aspect-[3/4] rounded-sm overflow-hidden bg-gray-50">
                 <Image
                   src={artwork.image_url}
-                  alt={artwork.title}
+                  alt={artworkAlt(artwork)}
                   fill
                   className="object-contain"
                   priority
@@ -93,14 +74,12 @@ export default function ArtworkPage() {
             {/* Title */}
             <div>
               <h1 className="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight mb-6">
-                {artwork.title}
+                {artworkTitle(artwork)}
               </h1>
 
               {/* Type badge */}
               <span className="inline-block px-3 py-1 text-xs tracking-widest uppercase bg-gray-100 text-gray-600 rounded-full">
-                {artwork.type === "sculpture" && "Rzeźba"}
-                {artwork.type === "painting" && "Obraz"}
-                {artwork.type === "drawing" && "Grafika"}
+                {ARTWORK_TYPE_LABEL[artwork.type]}
               </span>
             </div>
 
@@ -141,7 +120,7 @@ export default function ArtworkPage() {
               {artwork.dimensions && (
                 <div className="flex justify-between items-baseline">
                   <span className="text-sm tracking-wider uppercase text-gray-500">
-                    Diemensions
+                    Dimensions
                   </span>
                   <span className="text-lg text-right">
                     {artwork.dimensions}
