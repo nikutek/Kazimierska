@@ -88,11 +88,6 @@ export default function AboutPage() {
                   description='Participation in the international art fair, presentation of the sculptural series "King of Modernity"'
                   isArtFair
                 />
-                <ExhibitionItem
-                  title="PROM Scholarship – International Artistic Mobility"
-                  location="National Agency for Academic Exchange (NAWA), Poland"
-                  description="Scholarship support for participation in ART EXPO NEW YORK 2026, awarded by the University of Siedlce committee, in the context of international artistic mobility and research on contemporary sculpture."
-                />
                 <ExhibitionItem title="Painted"
                 location="Terminal Kultury Gocław, Warsaw"
                 description="group exhibition of members of the Mazovian District of the Związek Artystów Plastyków"
@@ -427,6 +422,40 @@ export default function AboutPage() {
             </div>
           </section>
 
+          {/* GRANTS SECTION */}
+          <section id="grants" className="scroll-mt-32">
+            <h2 className="font-serif text-4xl mb-12">Grants</h2>
+
+            <div className="space-y-16">
+              <YearGroup year="2026">
+                <ExhibitionItem
+                  title="Rector's Scholarship"
+                  location="University of Siedlce, Poland"
+                />
+                <ExhibitionItem
+                  title="PROM Scholarship – International Artistic Mobility"
+                  location="National Agency for Academic Exchange (NAWA), Poland"
+                  description="Scholarship support for participation in ART EXPO NEW YORK 2026, awarded by the University of Siedlce committee, in the context of international artistic mobility and research on contemporary sculpture."
+                />
+              </YearGroup>
+
+              <YearGroup year="2022">
+                <ExhibitionItem
+                  title="Artistic Scholarship of the Mayor of Siedlce"
+                  location="Siedlce, Poland"
+                />
+              </YearGroup>
+
+              <YearGroup year="2019">
+                <ExhibitionItem
+                  title="Artistic Scholarship of the Mayor of Siedlce"
+                  location="Siedlce, Poland"
+                  description="Project “Our Friendly City”"
+                />
+              </YearGroup>
+            </div>
+          </section>
+
           {/* PROJECTS SECTION */}
           <section id="projects" className="scroll-mt-32">
             <h2 className="font-serif text-4xl mb-12">Projects</h2>
@@ -470,39 +499,9 @@ export default function AboutPage() {
               <div className="space-y-4">
                 <div className="flex justify-between items-baseline">
                   <span className="text-gray-700">
-                    Scholarship support for ART EXPO NEW YORK 2026 through the National Agency for Academic Exchange (NAWA) PROM programme, awarded by the committee of the University of Siedlce (in the context of international artistic mobility and research on contemporary sculpture)
-                  </span>
-                  <span className="text-sm text-gray-500">2026</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-gray-700">
                     Title of &ldquo;Friend of the School&rdquo;, for cyclical workshops for people with disabilities
                   </span>
                   <span className="text-sm text-gray-500">2024</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-gray-700">
-                    Artistic Scholarship of the Mayor of Siedlce
-                  </span>
-                  <span className="text-sm text-gray-500">2022</span>
-                </div>
-                <div className="flex justify-between items-baseline">
-                  <span className="text-gray-700">
-                    Artistic Scholarship of the Mayor of Siedlce &ldquo;Our Friendly City&rdquo;
-                  </span>
-                  <span className="text-sm text-gray-500">2019</span>
-                </div>
-              </div>
-            </div>
-
-            {/* Grants */}
-            <div className="mt-16 pt-12 border-t border-gray-200">
-              <h3 className="font-serif text-2xl mb-8">Grants</h3>
-              <div className="space-y-4">
-                <div className="flex justify-between items-baseline">
-                  <span className="text-gray-700">
-                    Rector&rsquo;s Scholarship, University of Siedlce, Poland
-                  </span>
                 </div>
               </div>
             </div>

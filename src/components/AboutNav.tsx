@@ -15,6 +15,7 @@ export default function AboutNav() {
       const sections = [
         "bio",
         "exhibitions",
+        "grants",
         "projects",
         "publications",
         "research",
@@ -77,7 +78,7 @@ export default function AboutNav() {
             {[
               { id: "bio", label: "Bio" },
               { id: "exhibitions", label: "Exhibitions" },
-              { id: "projects", label: "Projects" },
+              { id: "grants", label: "Grants" },
             ].map((section) => (
               <button
                 key={section.id}
@@ -92,8 +93,9 @@ export default function AboutNav() {
               </button>
             ))}
           </div>
-          <div className="grid grid-cols-2 gap-1">
+          <div className="grid grid-cols-3 gap-1">
             {[
+              { id: "projects", label: "Projects" },
               { id: "publications", label: "Publications" },
               { id: "research", label: "Research" },
             ].map((section) => (
@@ -118,6 +120,7 @@ export default function AboutNav() {
         {[
           { id: "bio", label: "Bio" },
           { id: "exhibitions", label: "Exhibitions" },
+          { id: "grants", label: "Grants" },
           { id: "projects", label: "Projects" },
           { id: "publications", label: "Publications" },
           { id: "research", label: "Research" },
