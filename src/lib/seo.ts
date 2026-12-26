@@ -210,7 +210,10 @@ export const siteJsonLd = {
       nationality: { "@type": "Country", name: "Poland" },
       alumniOf: { "@type": "CollegeOrUniversity", name: "Academy of Fine Arts in Warsaw" },
       knowsAbout: ["Sculpture", "Raku ceramics", "Painting", "Drawing"],
-      sameAs: ["https://www.instagram.com/golawski_goog"],
+      sameAs: [
+        "https://www.instagram.com/golawski_goog",
+        "https://pl.pinterest.com/piotr_golawski/",
+      ],
     },
   ],
 };

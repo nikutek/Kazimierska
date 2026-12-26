@@ -20,6 +20,14 @@ function formatDate(dateStr: string) {
   return date.toLocaleDateString("en-GB", { month: "long", year: "numeric" });
 }
 
+/** The series title stands once above the list; rows show only what differs. */
+function rowTitle(title: string) {
+  return title
+    .replace(/^A Thought Written in the Form of a Sculpture[.,]?\s*/i, "")
+    .replace(/^On a Journey\.?$/i, "")
+    .trim();
+}
+
 export default async function PhotoProjectsPage() {
   const chapters = await getPhotoChapters();
 
@@ -40,7 +48,7 @@ export default async function PhotoProjectsPage() {
         </div>
 
         <p className="font-serif text-xl text-gray-700 leading-relaxed max-w-2xl mx-auto text-center mb-8">
-          <span className="italic block mb-2">A Thought Written in the Form of a Sculpture, on a Journey.</span>
+          <span className="italic font-semibold text-black block mb-2">A Thought Written in the Form of a Sculpture, on a Journey.</span>
           Leaves the studio and journeys into the world, where every place and
           encounter become part of its silent experience and an ongoing dialogue
           with space and the viewer.
@@ -67,6 +75,8 @@ export default async function PhotoProjectsPage() {
 }
 
 function ChapterRow({ chapter }: { chapter: PhotoChapter }) {
+  const title = rowTitle(chapter.title);
+
   return (
     <Link
       href={`/photo-projects/${chapter.slug}`}
@@ -95,7 +105,7 @@ function ChapterRow({ chapter }: { chapter: PhotoChapter }) {
             {chapter.location}
           </h2>
         )}
-        <p className="text-gray-600 mt-1">{chapter.title}</p>
+        {title && <p className="text-gray-600 mt-1">{title}</p>}
         <p className="text-sm text-gray-400 mt-1">{formatDate(chapter.shot_date)}</p>
       </div>
       <ArrowRight

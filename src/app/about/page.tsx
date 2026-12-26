@@ -66,6 +66,11 @@ export default function AboutPage() {
                     <br />
                     Painting & Drawing, 2020
                   </p>
+                  <p className="text-lg mt-3">
+                    University of Siedlce
+                    <br />
+                    Faculty of Fine Arts
+                  </p>
                 </div>
               </div>
             </div>
@@ -456,6 +461,36 @@ export default function AboutPage() {
             </div>
           </section>
 
+          {/* COLLECTIONS SECTION */}
+          <section id="collections" className="scroll-mt-32">
+            <SectionHeading>Selected Permanent Institutional Collections</SectionHeading>
+
+            <div className="space-y-8">
+              <ListItem title="Diocesan Museum in Siedlce" detail="Siedlce, Poland" />
+              <ListItem title="Regional Museum in Łuków" detail="Łuków, Poland" />
+              <ListItem title="Municipal Public Library in Siedlce" detail="Siedlce, Poland" />
+              <ListItem title="City of Siedlce" detail="Poland" />
+            </div>
+          </section>
+
+          {/* AFFILIATIONS SECTION */}
+          <section id="affiliations" className="scroll-mt-32">
+            <SectionHeading>Affiliations</SectionHeading>
+
+            <div className="space-y-8">
+              <ListItem
+                title="International Association of Art (IAA/AIAP)"
+                detail="Member · the association is an official partner of UNESCO"
+              />
+              <ListItem
+                title="Association of Visual Artists ZAP"
+                detail="Związek Artystów Plastyków, Poland"
+              />
+              <ListItem title="Jak w korcu maku" detail="Artist collective" />
+              <ListItem title="Art Five" detail="Artist group" />
+            </div>
+          </section>
+
           {/* PROJECTS SECTION */}
           <section id="projects" className="scroll-mt-32">
             <SectionHeading>Projects</SectionHeading>
@@ -648,6 +683,15 @@ function ExhibitionItem({
       {description && (
         <p className="text-gray-700 leading-relaxed text-sm">{description}</p>
       )}
+    </div>
+  );
+}
+
+function ListItem({ title, detail }: { title: string; detail: string }) {
+  return (
+    <div className="border-l-2 border-gray-200 pl-6">
+      <h3 className="font-medium text-lg mb-1">{title}</h3>
+      <p className="text-sm text-gray-600">{detail}</p>
     </div>
   );
 }
