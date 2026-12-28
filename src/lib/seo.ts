@@ -213,6 +213,7 @@ export const siteJsonLd = {
       sameAs: [
         "https://www.instagram.com/golawski_goog",
         "https://pl.pinterest.com/piotr_golawski/",
+        "https://artfacts.net/artist/piotr-golawski",
       ],
     },
   ],

@@ -1,4 +1,4 @@
-import { Mail, Instagram } from "lucide-react";
+import { Mail, Instagram, Palette } from "lucide-react";
 import ContactForm from "@/components/ContactForm";
 import { pageMetadata } from "@/lib/seo";
 
@@ -23,7 +23,7 @@ export default function ContactPage() {
         </div>
 
         {/* Contact Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-4xl mx-auto mb-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-3xl mx-auto mb-20">
           {/* Email */}
           <a
             href="mailto:pg.pasja@wp.pl"
@@ -83,6 +83,28 @@ export default function ContactPage() {
                 </p>
                 <p className="text-lg group-hover:opacity-60 transition-opacity">
                   piotr_golawski
+                </p>
+              </div>
+            </div>
+          </a>
+
+          {/* Artfacts */}
+          <a
+            href="https://artfacts.net/artist/piotr-golawski"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group border-2 border-gray-200 p-8 rounded-sm hover:border-black transition-all duration-300"
+          >
+            <div className="flex flex-col items-center text-center space-y-4">
+              <div className="w-12 h-12 flex items-center justify-center bg-gray-100 rounded-full group-hover:bg-black transition-colors duration-300">
+                <Palette className="w-6 h-6 text-gray-600 group-hover:text-white transition-colors duration-300" />
+              </div>
+              <div>
+                <p className="text-sm tracking-wider uppercase text-gray-500 mb-2">
+                  Artfacts
+                </p>
+                <p className="text-lg group-hover:opacity-60 transition-opacity">
+                  Piotr Goławski
                 </p>
               </div>
             </div>

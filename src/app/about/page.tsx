@@ -98,6 +98,11 @@ export default function AboutPage() {
                 description="group exhibition of members of the Mazovian District of the Związek Artystów Plastyków"
                 />
                 <ExhibitionItem
+                  title="Art Five Project"
+                  location="Museum of the Mińsk Land, Mińsk Mazowiecki, Poland"
+                  isGroup
+                />
+                <ExhibitionItem
                   title="Pulse"
                   location="Artly Mix, Sao Paulo, Brazil"
                   description='Group exhibition, presentation of the series "A Thought Written in the Form of a Sculpture. Lombardy, Italy"'
